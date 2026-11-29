@@ -1,0 +1,374 @@
+Archive member included to satisfy reference by file (symbol)
+
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+                              build/mode7.o (__aeabi_uidiv)
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+                              build/mode7.o (__aeabi_idiv)
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o) (__aeabi_idiv0)
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+                              build/audio.o (__aeabi_ldivmod)
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+                              build/audio.o (__aeabi_uldivmod)
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o) (__udivmoddi4)
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o) (__clzdi2)
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o) (__clzsi2)
+
+Discarded input sections
+
+ .comment       0x00000000       0x27 build/art.o
+ .comment       0x00000000       0x27 build/audio.o
+ .comment       0x00000000       0x27 build/car.o
+ .comment       0x00000000       0x27 build/font.o
+ .comment       0x00000000       0x27 build/gfx.o
+ .comment       0x00000000       0x27 build/main.o
+ .comment       0x00000000       0x27 build/mode7.o
+ .comment       0x00000000       0x27 build/sprite.o
+ .comment       0x00000000       0x27 build/track.o
+ .comment       0x00000000       0x27 build/util.o
+ .ARM.exidx     0x00000000        0x8 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+rom              0x08000000         0x02000000         xr
+ewram            0x02000000         0x00040000         rw
+iwram            0x03000000         0x00008000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/crt0.o
+LOAD build/art.o
+LOAD build/audio.o
+LOAD build/car.o
+LOAD build/font.o
+LOAD build/gfx.o
+LOAD build/main.o
+LOAD build/mode7.o
+LOAD build/sprite.o
+LOAD build/track.o
+LOAD build/util.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a
+                0x08000000                        . = 0x8000000
+
+.text           0x08000000     0x4954
+ *(.text.start)
+ .text.start    0x08000000      0x12c build/crt0.o
+                0x08000000                _start
+ *(.text*)
+ .text          0x0800012c        0x0 build/crt0.o
+ .text          0x0800012c      0x120 build/art.o
+                0x0800012c                art_init
+ .text          0x0800024c      0x530 build/audio.o
+                0x0800024c                audio_init
+                0x08000334                audio_frame
+                0x08000630                audio_sfx_collision
+                0x0800066c                audio_sfx_beep
+                0x080006a8                audio_sfx_lap
+                0x080006dc                audio_sfx_finish
+                0x0800071c                audio_music_on
+                0x0800072c                audio_race_start
+ .text          0x0800077c      0x814 build/car.o
+                0x0800077c                cars_init
+                0x080007f4                player_update
+                0x08000ac8                ai_update
+                0x08000ca4                collisions_update
+                0x08000dd0                laps_update
+                0x08000e94                rank_update
+ .text          0x08000f90      0x1f8 build/font.o
+                0x08000f90                font_clear
+                0x08000fb0                font_puts
+                0x0800101c                font_puti
+                0x08001154                font_upload
+ .text          0x08001188        0x0 build/gfx.o
+ .text          0x08001188      0x538 build/main.o
+ .text.startup  0x080016c0      0x550 build/main.o
+                0x080016c0                main
+ .text          0x08001c10      0x2d0 build/mode7.o
+                0x08001c10                mode7_build_table
+                0x08001d54                mode7_hdma_start
+                0x08001d88                mode7_init
+                0x08001e34                mode7_project
+ .text          0x08001ee0       0xec build/sprite.o
+                0x08001ee0                sprite_hide_all
+                0x08001f00                sprite_set_affine
+                0x08001f2c                sprite_set_obj
+                0x08001f54                sprite_upload
+                0x08001f84                sprite_init
+ .text          0x08001fcc      0x130 build/track.o
+                0x08001fcc                track_init
+                0x0800201c                track_curve_rel
+                0x08002088                track_hill_rel
+ .text          0x080020fc       0x6c build/util.o
+                0x080020fc                rnd_next
+                0x0800211c                put4
+                0x08002158                put8
+ .text          0x08002168      0x114 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+                0x08002168                __udivsi3
+                0x08002168                __aeabi_uidiv
+                0x0800225c                __aeabi_uidivmod
+ .text          0x0800227c      0x148 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+                0x0800227c                __aeabi_idiv
+                0x0800227c                __divsi3
+                0x080023a4                __aeabi_idivmod
+ .text          0x080023c4        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+                0x080023c4                __aeabi_ldiv0
+                0x080023c4                __aeabi_idiv0
+ .text          0x080023c8       0xd4 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+                0x080023c8                __aeabi_ldivmod
+ .text          0x0800249c       0x3c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+                0x0800249c                __aeabi_uldivmod
+ .text          0x080024d8      0x128 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+                0x080024d8                __udivmoddi4
+ .text          0x08002600       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+                0x08002600                __clzdi2
+ .text          0x08002628       0x48 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+                0x08002628                __clzsi2
+ *(.glue_7)
+ .glue_7        0x08002670        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x08002670        0x0 linker stubs
+                0x08002670                        . = ALIGN (0x4)
+ *(.rodata*)
+ .rodata        0x08002670      0x164 build/audio.o
+                0x08002690                note_rate
+                0x08002708                music_lead
+                0x08002748                music_bass
+                0x08002788                music_drum
+ .rodata        0x080027d4       0x10 build/car.o
+ .rodata        0x080027e4     0x1e80 build/gfx.o
+                0x080027e4                gfx_font_tiles
+                0x08002fe4                gfx_car_tile
+                0x080031e4                gfx_pal_obj
+                0x08003264                gfx_road_map
+                0x08004264                gfx_road_tiles
+                0x08004464                gfx_pal_bg
+ .rodata.str1.4
+                0x08004664       0xe3 build/main.o
+                                 0xdf (size before relaxing)
+ *fill*         0x08004747        0x1 
+ .rodata        0x08004748        0xc build/main.o
+ .rodata        0x08004754      0x200 build/track.o
+                0x08004954                        . = ALIGN (0x4)
+
+.ARM.extab      0x08004954        0x0
+ .ARM.extab     0x08004954        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+
+.vfp11_veneer   0x08004954        0x0
+ .vfp11_veneer  0x08004954        0x0 linker stubs
+
+.v4_bx          0x08004954        0x0
+ .v4_bx         0x08004954        0x0 linker stubs
+
+.iplt           0x08004954        0x0
+ .iplt          0x08004954        0x0 build/crt0.o
+
+.rel.dyn        0x08004954        0x0
+ .rel.iplt      0x08004954        0x0 build/crt0.o
+
+.data           0x02000000        0xc load address 0x08004954
+                0x02000000                        . = ALIGN (0x4)
+                0x02000000                        _data = .
+ *(.data*)
+ .data          0x02000000        0x0 build/crt0.o
+ .data          0x02000000        0x0 build/art.o
+ .data          0x02000000        0x8 build/audio.o
+ .data          0x02000008        0x0 build/car.o
+ .data          0x02000008        0x0 build/font.o
+ .data          0x02000008        0x0 build/gfx.o
+ .data          0x02000008        0x0 build/main.o
+ .data          0x02000008        0x0 build/mode7.o
+ .data          0x02000008        0x0 build/sprite.o
+ .data          0x02000008        0x0 build/track.o
+ .data          0x02000008        0x4 build/util.o
+ .data          0x0200000c        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+ .data          0x0200000c        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .data          0x0200000c        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .data          0x0200000c        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .data          0x0200000c        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .data          0x0200000c        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .data          0x0200000c        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .data          0x0200000c        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+                0x0200000c                        . = ALIGN (0x4)
+                0x0200000c                        _edata = .
+                0x08004954                        _data_lma = LOADADDR (.data)
+
+.igot.plt       0x0200000c        0x0 load address 0x08004960
+ .igot.plt      0x0200000c        0x0 build/crt0.o
+
+.bss            0x0200000c     0x1ad8 load address 0x08004960
+                0x0200000c                        . = ALIGN (0x4)
+                0x0200000c                        _bss = .
+ *(.bss*)
+ .bss           0x0200000c        0x0 build/crt0.o
+ .bss           0x0200000c        0x0 build/art.o
+ .bss           0x0200000c       0x20 build/audio.o
+ .bss           0x0200002c       0xa4 build/car.o
+                0x0200002c                cars
+                0x020000cc                frame_counter
+ .bss           0x020000d0      0x800 build/font.o
+ .bss           0x020008d0        0x0 build/gfx.o
+ .bss           0x020008d0       0x14 build/main.o
+ .bss           0x020008e4      0xa00 build/mode7.o
+ .bss           0x020012e4      0x400 build/sprite.o
+ .bss           0x020016e4      0x400 build/track.o
+ .bss           0x02001ae4        0x0 build/util.o
+ .bss           0x02001ae4        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+ .bss           0x02001ae4        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .bss           0x02001ae4        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .bss           0x02001ae4        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .bss           0x02001ae4        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .bss           0x02001ae4        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .bss           0x02001ae4        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .bss           0x02001ae4        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+ *(COMMON)
+                0x02001ae4                        . = ALIGN (0x4)
+                0x02001ae4                        _ebss = .
+
+.iwram          0x03000000        0x0
+                0x03000000                        . = ALIGN (0x4)
+ *(.iwram)
+                0x03007f00                        . = 0x3007f00
+                0x03007f00                        __sp_top = .
+
+/DISCARD/
+ *(.ARM.exidx*)
+ *(.comment)
+ *(.note*)
+OUTPUT(gbacar.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x26
+ .ARM.attributes
+                0x00000000       0x1a build/crt0.o
+ .ARM.attributes
+                0x0000001a       0x2a build/art.o
+ .ARM.attributes
+                0x00000044       0x2a build/audio.o
+ .ARM.attributes
+                0x0000006e       0x2a build/car.o
+ .ARM.attributes
+                0x00000098       0x2a build/font.o
+ .ARM.attributes
+                0x000000c2       0x2a build/gfx.o
+ .ARM.attributes
+                0x000000ec       0x2a build/main.o
+ .ARM.attributes
+                0x00000116       0x2a build/mode7.o
+ .ARM.attributes
+                0x00000140       0x2a build/sprite.o
+ .ARM.attributes
+                0x0000016a       0x2a build/track.o
+ .ARM.attributes
+                0x00000194       0x2a build/util.o
+ .ARM.attributes
+                0x000001be       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+ .ARM.attributes
+                0x000001da       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .ARM.attributes
+                0x000001f6       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .ARM.attributes
+                0x00000212       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .ARM.attributes
+                0x0000022e       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .ARM.attributes
+                0x0000024a       0x2a /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .ARM.attributes
+                0x00000274       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .ARM.attributes
+                0x00000290       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+
+.debug_frame    0x00000000       0xf0
+ .debug_frame   0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+ .debug_frame   0x00000020       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_frame   0x00000040       0x44 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .debug_frame   0x00000084       0x2c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x000000b0       0x40 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+
+.debug_line     0x00000000      0x3f5
+ .debug_line    0x00000000       0x67 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+ .debug_line    0x00000067       0x73 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_line    0x000000da       0x4a /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .debug_line    0x00000124       0x6c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .debug_line    0x00000190       0x4e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .debug_line    0x000001de      0x16c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .debug_line    0x0000034a       0x54 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .debug_line    0x0000039e       0x57 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+
+.debug_line_str
+                0x00000000       0x86
+ .debug_line_str
+                0x00000000       0x86 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+                                 0x7e (size before relaxing)
+ .debug_line_str
+                0x00000086       0x7e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_line_str
+                0x00000086       0x7e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .debug_line_str
+                0x00000086       0x7a /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .debug_line_str
+                0x00000086       0x7a /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .debug_line_str
+                0x00000086       0x7e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .debug_line_str
+                0x00000086       0x7e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+
+.debug_info     0x00000000      0x506
+ .debug_info    0x00000000       0x3e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+ .debug_info    0x0000003e       0x3e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_info    0x0000007c       0x3c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .debug_info    0x000000b8       0x25 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .debug_info    0x000000dd       0x24 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .debug_info    0x00000101      0x3a3 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .debug_info    0x000004a4       0x31 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .debug_info    0x000004d5       0x31 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+
+.debug_abbrev   0x00000000      0x20e
+ .debug_abbrev  0x00000000       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+ .debug_abbrev  0x00000028       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_abbrev  0x00000050       0x26 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .debug_abbrev  0x00000076       0x14 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .debug_abbrev  0x0000008a       0x14 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .debug_abbrev  0x0000009e      0x120 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .debug_abbrev  0x000001be       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .debug_abbrev  0x000001e6       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+
+.debug_aranges  0x00000000      0x100
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+ .debug_aranges
+                0x00000020       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_aranges
+                0x00000040       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .debug_aranges
+                0x00000060       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .debug_aranges
+                0x00000080       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .debug_aranges
+                0x000000a0       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .debug_aranges
+                0x000000c0       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .debug_aranges
+                0x000000e0       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+
+.debug_str      0x00000000      0x6b6
+ .debug_str     0x00000000      0x6b6 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivsi3.o)
+                                 0xa5 (size before relaxing)
+ .debug_str     0x000006b6       0xa3 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_str     0x000006b6       0xa6 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+ .debug_str     0x000006b6       0x86 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_ldivmod.o)
+ .debug_str     0x000006b6       0x86 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_aeabi_uldivmod.o)
+ .debug_str     0x000006b6      0x632 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
+ .debug_str     0x000006b6       0x93 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzdi2.o)
+ .debug_str     0x000006b6       0x93 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_clzsi2.o)
+
+.debug_loclists
+                0x00000000      0x147
+ .debug_loclists
+                0x00000000      0x147 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_udivmoddi4.o)
