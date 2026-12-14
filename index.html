@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071720" />
+  <meta name="description" content="《追星的小狐狸》—— 一部用 Canvas 与 JavaScript 制作的原创治愈系互动小动画。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071720'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23ffd39b'/%3E%3C/svg%3E" />
+  <title>追星的小狐狸 · 原野星事</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M8.2 5.4c0-.9 1-1.4 1.7-.9l9 6.6c.6.4.6 1.3 0 1.7l-9 6.6c-.7.5-1.7 0-1.7-.9V5.4Z" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" />
+      <rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24">
+      <path d="M4 9.2h3.4l4.3-3.5c.7-.6 1.8-.1 1.8.8v11c0 .9-1.1 1.4-1.8.8l-4.3-3.5H4c-.6 0-1-.4-1-1v-3.6c0-.6.4-1 1-1Z" fill="currentColor" />
+      <path d="M16.2 8.2c1.1 1 1.7 2.3 1.7 3.8s-.6 2.8-1.7 3.8M18.8 5.7c1.8 1.6 2.7 3.7 2.7 6.3s-.9 4.7-2.7 6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24">
+      <path d="M4 9.2h3.4l4.3-3.5c.7-.6 1.8-.1 1.8.8v11c0 .9-1.1 1.4-1.8.8l-4.3-3.5H4c-.6 0-1-.4-1-1v-3.6c0-.6.4-1 1-1Z" fill="currentColor" />
+      <path d="m16.4 9.4 4.2 5.2m0-5.2-4.2 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-fullscreen" viewBox="0 0 24 24">
+      <path d="M8.5 4.5H4.8c-.2 0-.3.1-.3.3v3.7M15.5 4.5h3.7c.2 0 .3.1.3.3v3.7M8.5 19.5H4.8c-.2 0-.3-.1-.3-.3v-3.7M15.5 19.5h3.7c.2 0 .3-.1.3-.3v-3.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-replay" viewBox="0 0 24 24">
+      <path d="M5.4 8.1A8 8 0 1 1 4 12.7M5.4 8.1V4.8m0 3.3h3.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2.8c.6 5.5 3.7 8.6 9.2 9.2-5.5.6-8.6 3.7-9.2 9.2-.6-5.5-3.7-8.6-9.2-9.2 5.5-.6 8.6-3.7 9.2-9.2Z" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <main class="film" id="film" aria-label="追星的小狐狸动画短片">
+    <canvas id="stage" aria-label="小狐狸在星空下追逐流星的手绘风格动画"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="film-header chrome">
+      <div class="brand">
+        <svg class="brand-star icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+        <span>原野星事</span>
+      </div>
+      <span class="edition">A TINY TALE <i></i> 01</span>
+    </header>
+
+    <div class="chapter chrome" id="chapter" aria-live="polite">
+      <span id="chapter-number">01</span>
+      <span class="chapter-line"></span>
+      <span id="chapter-name">星落</span>
+    </div>
+
+    <section class="intro" id="intro" aria-labelledby="film-title">
+      <p class="eyebrow"><span></span> 一个关于微光与勇气的故事</p>
+      <h1 id="film-title">追星的<br /><em>小狐狸</em></h1>
+      <p class="intro-copy">一颗星星坠向原野。<br />小狐狸决定，去找回那束光。</p>
+      <button class="primary-button" id="start-button" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+        <span>开始放映</span>
+        <span class="button-duration">40″</span>
+      </button>
+      <p class="sound-hint">建议打开声音，戴上耳机更佳</p>
+    </section>
+
+    <p class="subtitle" id="subtitle" aria-live="polite"></p>
+
+    <section class="ending" id="ending" aria-labelledby="ending-title" aria-hidden="true" inert>
+      <svg class="ending-star icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+      <p>THE LIGHT FINDS ITS WAY HOME</p>
+      <h2 id="ending-title">微光，终会回家。</h2>
+      <button class="ghost-button" id="replay-button" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-replay"></use></svg>
+        再看一次
+      </button>
+    </section>
+
+    <footer class="controls chrome" id="controls" aria-label="动画播放控制">
+      <div class="timeline">
+        <input
+          id="progress"
+          type="range"
+          min="0"
+          max="40"
+          step="0.01"
+          value="0"
+          aria-label="播放进度"
+          aria-valuetext="0 秒，共 40 秒"
+        />
+        <div class="chapter-ticks" aria-hidden="true">
+          <span style="--tick: 20%"></span>
+          <span style="--tick: 42.5%"></span>
+          <span style="--tick: 65%"></span>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-left">
+          <button class="icon-button play-button" id="play-button" type="button" aria-label="播放" title="播放 / 暂停（空格）">
+            <svg class="icon" aria-hidden="true"><use id="play-icon" href="#icon-play"></use></svg>
+          </button>
+          <span class="timecode"><span id="current-time">00:00</span><i>/</i><span>00:40</span></span>
+        </div>
+
+        <div class="control-title">
+          <span>追星的小狐狸</span>
+          <small>ORIGINAL CANVAS TALE</small>
+        </div>
+
+        <div class="control-right">
+          <button class="icon-button" id="sound-button" type="button" aria-label="关闭声音" aria-pressed="true" title="声音（M）">
+            <svg class="icon" aria-hidden="true"><use id="sound-icon" href="#icon-volume"></use></svg>
+          </button>
+          <button class="icon-button" id="fullscreen-button" type="button" aria-label="进入全屏" title="全屏（F）">
+            <svg class="icon" aria-hidden="true"><use href="#icon-fullscreen"></use></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript-message">请启用 JavaScript 来播放这部小动画。</p>
+    </noscript>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
